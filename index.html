@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>訂單取貨</title>
+</head>
+<body style="font-family:system-ui; padding:32px;">
+  <h1>訂單取貨頁（測試）</h1>
+  <p>如果你看到這行字，代表 Pages 已正確載入 index.html。</p>
+
+  <label>訂單編號：</label><br/>
+  <input id="orderNo" placeholder="請輸入訂單編號" />
+  <button onclick="redeem()">取貨</button>
+
+  <pre id="out"></pre>
+
+  <script>
+    fetch('https://rapid-wood-03ab.qoo8156.workers.dev/api/redeem', {
+  method: 'POST',
+  headers: {'Content-Type':'application/json'},
+  body: JSON.stringify({ orderNo })
+})
+
+  </script>
+</body>
+</html>
